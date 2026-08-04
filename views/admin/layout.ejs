@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= title %> - Admin</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config = { theme: { extend: { colors: { primary: '#2563EB', accent: '#F59E0B' }, borderRadius: { card: '16px' } } } }</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+  <script src="//unpkg.com/alpinejs" defer></script>
+  <style>body{font-family:'Inter',sans-serif}</style>
+</head>
+<body class="bg-slate-100 text-slate-800">
+  <div class="flex min-h-screen" x-data="{ sidebarOpen: true }">
+    <!-- SIDEBAR -->
+    <aside :class="sidebarOpen ? 'w-64' : 'w-0 lg:w-20'" class="bg-slate-900 text-slate-300 transition-all duration-300 overflow-hidden flex-shrink-0">
+      <div class="p-5 flex items-center gap-2 text-white font-bold border-b border-slate-800">
+        <i data-lucide="graduation-cap" class="w-6 h-6 text-accent"></i>
+        <span x-show="sidebarOpen">Admin Panel</span>
+      </div>
+      <nav class="p-3 space-y-1 text-sm">
+        <a href="/admin/dashboard" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800"><i data-lucide="layout-dashboard" class="w-5 h-5"></i><span x-show="sidebarOpen">Dashboard</span></a>
+        <a href="/admin/news" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800"><i data-lucide="newspaper" class="w-5 h-5"></i><span x-show="sidebarOpen">Berita</span></a>
+        <a href="/admin/announcements" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800"><i data-lucide="megaphone" class="w-5 h-5"></i><span x-show="sidebarOpen">Pengumuman</span></a>
+        <a href="/admin/ppdb" class="flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-slate-800"><i data-lucide="user-plus" class="w-5 h-5"></i><span x-show="sidebarOpen">PPDB</span></a>
+      </nav>
+    </aside>
+
+    <!-- MAIN -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <header class="bg-white shadow-sm h-16 flex items-center justify-between px-6">
+        <button @click="sidebarOpen = !sidebarOpen"><i data-lucide="menu"></i></button>
+        <div class="flex items-center gap-4">
+          <span class="text-sm font-medium"><%= currentUser.name %> <span class="text-xs text-slate-400">(<%= currentUser.role %>)</span></span>
+          <form action="/logout" method="POST"><button class="text-red-500 text-sm font-semibold flex items-center gap-1"><i data-lucide="log-out" class="w-4 h-4"></i> Keluar</button></form>
+        </div>
+      </header>
+
+      <% if (success && success.length) { %>
+        <div class="mx-6 mt-4 bg-emerald-100 text-emerald-700 px-4 py-3 rounded-lg text-sm"><%= success[0] %></div>
+      <% } %>
+      <% if (error && error.length) { %>
+        <div class="mx-6 mt-4 bg-red-100 text-red-700 px-4 py-3 rounded-lg text-sm"><%= error[0] %></div>
+      <% } %>
+
+      <main class="p-6 flex-1">
+        <h1 class="text-2xl font-bold mb-6"><%= title %></h1>
+        <%- body %>
+      </main>
+    </div>
+  </div>
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+</body>
+</html>

@@ -1,0 +1,21 @@
+<section class="min-h-screen flex items-center justify-center bg-bglight dark:bg-slate-900 px-4">
+  <div class="bg-white dark:bg-slate-800 rounded-card shadow-xl p-8 w-full max-w-md">
+    <div class="text-center mb-8">
+      <i data-lucide="graduation-cap" class="w-10 h-10 text-primary mx-auto mb-2"></i>
+      <h1 class="text-2xl font-bold">Login Admin</h1>
+      <p class="text-sm text-slate-500">Masuk untuk mengelola website sekolah</p>
+    </div>
+    <form action="/login" method="POST" class="space-y-4">
+      <div>
+        <label class="block text-sm font-medium mb-1">Email</label>
+        <input required type="email" name="email" class="w-full border rounded-lg px-4 py-2.5 dark:bg-slate-900 dark:border-slate-700">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Password</label>
+        <input required type="password" name="password" class="w-full border rounded-lg px-4 py-2.5 dark:bg-slate-900 dark:border-slate-700">
+      </div>
+      <button class="w-full bg-primary hover:bg-blue-700 text-white font-semibold py-2.5 rounded-lg transition">Masuk</button>
+    </form>
+    <a href="/" class="block text-center text-sm text-slate-500 mt-6 hover:text-primary">&larr; Kembali ke Beranda</a>
+  </div>
+</section>

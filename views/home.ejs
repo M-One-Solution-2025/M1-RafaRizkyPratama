@@ -1,0 +1,179 @@
+<!-- HERO -->
+<section class="relative min-h-[90vh] flex items-center justify-center text-white"
+  style="background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1600'); background-size:cover; background-position:center;">
+  <div class="absolute inset-0 bg-slate-900/70"></div>
+  <div class="relative z-10 text-center max-w-3xl px-4" x-data x-intersect="$el.classList.add('opacity-100','translate-y-0')" class="opacity-0 translate-y-6 transition duration-700">
+    <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">Selamat Datang di Website Resmi <%= settings.school_name || appName %></h1>
+    <p class="text-lg md:text-xl text-slate-200 mb-8">Membangun Generasi Berkarakter, Berprestasi, dan Siap Menghadapi Masa Depan.</p>
+    <div class="flex flex-wrap gap-4 justify-center">
+      <a href="/tentang" class="bg-white text-primary px-6 py-3 rounded-full font-semibold shadow hover:bg-slate-100 transition">Profil Sekolah</a>
+      <a href="/ppdb/daftar" class="bg-accent hover:bg-amber-500 px-6 py-3 rounded-full font-semibold shadow transition">Daftar PPDB</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATISTIK -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 relative z-20">
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-4 bg-white dark:bg-slate-800 rounded-card shadow-xl p-6 md:p-10"
+    x-data="{ counted:false }" x-intersect.once="counted = true">
+    <template x-for="stat in [
+        { label: 'Guru', value: 85 },
+        { label: 'Siswa', value: 1240 },
+        { label: 'Jurusan', value: 4 },
+        { label: 'Prestasi', value: 62 },
+        { label: 'Alumni', value: 5300 },
+      ]">
+      <div class="text-center">
+        <p class="text-3xl md:text-4xl font-extrabold text-primary" x-text="counted ? stat.value.toLocaleString('id-ID') : 0"></p>
+        <p class="text-sm text-slate-500 mt-1" x-text="stat.label"></p>
+      </div>
+    </template>
+  </div>
+</section>
+
+<!-- SAMBUTAN KEPALA SEKOLAH -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid md:grid-cols-2 gap-12 items-center">
+  <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?q=80&w=800" alt="Kepala Sekolah" class="rounded-card shadow-lg w-full h-96 object-cover">
+  <div>
+    <span class="text-accent font-semibold text-sm uppercase tracking-wide">Sambutan</span>
+    <h2 class="text-3xl font-bold mt-2 mb-4">Kepala Sekolah</h2>
+    <p class="text-slate-600 dark:text-slate-300 mb-4">"Selamat datang di website resmi sekolah kami. Kami berkomitmen untuk mencetak generasi yang unggul secara akademik, berkarakter kuat, dan siap bersaing di dunia industri maupun pendidikan tinggi."</p>
+    <p class="font-semibold">Budi Santoso, S.Kom</p>
+    <p class="text-sm text-slate-500 mb-4">Kepala Sekolah</p>
+    <a href="/tentang" class="text-primary font-semibold hover:underline">Baca Selengkapnya &rarr;</a>
+  </div>
+</section>
+
+<!-- KEUNGGULAN -->
+<section class="bg-white dark:bg-slate-800 py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <span class="text-accent font-semibold text-sm uppercase tracking-wide">Keunggulan</span>
+      <h2 class="text-3xl font-bold mt-2">Kenapa Memilih Sekolah Kami</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <% const keunggulan = [
+        ['award','Akreditasi A'], ['users','Guru Profesional'], ['factory','Teaching Factory'],
+        ['flask-conical','Laboratorium Modern'], ['badge-check','Sertifikasi BNSP'],
+        ['handshake','Kerjasama Industri'], ['book-open','Perpustakaan Digital'], ['wifi','WiFi Area']
+      ]; %>
+      <% keunggulan.forEach(([icon, label]) => { %>
+        <div class="bg-bglight dark:bg-slate-900 rounded-card p-6 text-center shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-300">
+          <div class="w-14 h-14 mx-auto rounded-full bg-primary/10 flex items-center justify-center mb-4">
+            <i data-lucide="<%= icon %>" class="text-primary w-7 h-7"></i>
+          </div>
+          <p class="font-semibold"><%= label %></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- JURUSAN -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+  <div class="text-center mb-12">
+    <span class="text-accent font-semibold text-sm uppercase tracking-wide">Program Keahlian</span>
+    <h2 class="text-3xl font-bold mt-2">Jurusan Unggulan</h2>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <% majors.forEach(m => { %>
+      <div class="rounded-card overflow-hidden shadow hover:shadow-xl transition duration-300 bg-white dark:bg-slate-800">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=600" class="w-full h-40 object-cover" alt="<%= m.name %>" loading="lazy">
+        <div class="p-5">
+          <h3 class="font-semibold text-lg mb-2"><%= m.name %></h3>
+          <p class="text-sm text-slate-500 line-clamp-2 mb-4"><%= m.description %></p>
+          <a href="#" class="text-primary text-sm font-semibold hover:underline">Detail &rarr;</a>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<!-- BERITA TERBARU -->
+<section class="bg-white dark:bg-slate-800 py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <span class="text-accent font-semibold text-sm uppercase tracking-wide">Info Terkini</span>
+      <h2 class="text-3xl font-bold mt-2">Berita Terbaru</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-8">
+      <% news.forEach(n => { %>
+        <a href="/berita/<%= n.slug %>" class="block rounded-card overflow-hidden shadow hover:shadow-xl transition duration-300 bg-bglight dark:bg-slate-900">
+          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=600" class="w-full h-44 object-cover" loading="lazy">
+          <div class="p-5">
+            <p class="text-xs text-primary font-semibold uppercase mb-2"><%= n.publishedAt ? new Date(n.publishedAt).toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric'}) : '' %></p>
+            <h3 class="font-semibold mb-2 line-clamp-2"><%= n.title %></h3>
+            <p class="text-sm text-slate-500 line-clamp-2"><%= n.excerpt %></p>
+          </div>
+        </a>
+      <% }) %>
+    </div>
+    <div class="text-center mt-10">
+      <a href="/berita" class="inline-block border-2 border-primary text-primary px-6 py-2.5 rounded-full font-semibold hover:bg-primary hover:text-white transition">Lihat Semua Berita</a>
+    </div>
+  </div>
+</section>
+
+<!-- PRESTASI -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+  <div class="text-center mb-12">
+    <span class="text-accent font-semibold text-sm uppercase tracking-wide">Achievement</span>
+    <h2 class="text-3xl font-bold mt-2">Prestasi Sekolah</h2>
+  </div>
+  <div class="space-y-6 max-w-3xl mx-auto">
+    <% achievements.forEach(a => { %>
+      <div class="flex gap-4 items-start bg-white dark:bg-slate-800 rounded-card shadow-sm p-5">
+        <div class="bg-primary text-white font-bold rounded-lg px-3 py-2 text-sm"><%= a.year %></div>
+        <div>
+          <h3 class="font-semibold"><%= a.title %></h3>
+          <p class="text-sm text-slate-500">Tingkat <%= a.level %></p>
+        </div>
+      </div>
+    <% }) %>
+  </div>
+</section>
+
+<!-- TESTIMONI -->
+<section class="bg-white dark:bg-slate-800 py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-12">
+      <span class="text-accent font-semibold text-sm uppercase tracking-wide">Kata Mereka</span>
+      <h2 class="text-3xl font-bold mt-2">Testimoni Alumni</h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-6">
+      <% testimonials.forEach(t => { %>
+        <div class="bg-bglight dark:bg-slate-900 rounded-card p-6 shadow-sm">
+          <p class="text-slate-600 dark:text-slate-300 italic mb-4">"<%= t.message %>"</p>
+          <p class="font-semibold"><%= t.name %></p>
+          <p class="text-sm text-slate-500"><%= t.job %> &middot; <%= t.company %></p>
+        </div>
+      <% }) %>
+    </div>
+  </div>
+</section>
+
+<!-- MITRA INDUSTRI -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+  <div class="text-center mb-10">
+    <h2 class="text-2xl font-bold">Mitra Industri</h2>
+  </div>
+  <div class="flex flex-wrap justify-center gap-10 items-center opacity-70">
+    <% partners.forEach(p => { %>
+      <p class="font-semibold text-slate-400"><%= p.name %></p>
+    <% }) %>
+  </div>
+</section>
+
+<!-- LOKASI -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 grid md:grid-cols-2 gap-8">
+  <div class="rounded-card overflow-hidden shadow h-80">
+    <iframe class="w-full h-full" loading="lazy" src="https://www.google.com/maps?q=Yogyakarta&output=embed"></iframe>
+  </div>
+  <div class="flex flex-col justify-center">
+    <h2 class="text-2xl font-bold mb-4">Lokasi Sekolah</h2>
+    <p class="text-slate-600 dark:text-slate-300 mb-2 flex items-center gap-2"><i data-lucide="map-pin" class="w-5 h-5 text-primary"></i> <%= settings.address || '-' %></p>
+    <p class="text-slate-600 dark:text-slate-300 mb-2 flex items-center gap-2"><i data-lucide="phone" class="w-5 h-5 text-primary"></i> <%= settings.phone || '-' %></p>
+    <p class="text-slate-600 dark:text-slate-300 mb-2 flex items-center gap-2"><i data-lucide="mail" class="w-5 h-5 text-primary"></i> <%= settings.email || '-' %></p>
+    <p class="text-slate-600 dark:text-slate-300 flex items-center gap-2"><i data-lucide="clock" class="w-5 h-5 text-primary"></i> Senin - Jumat, 07.00 - 15.30 WIB</p>
+  </div>
+</section>

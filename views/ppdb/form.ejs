@@ -1,0 +1,74 @@
+<section class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+  <div class="text-center mb-10">
+    <h1 class="text-4xl font-bold mb-3">Formulir Pendaftaran PPDB Online</h1>
+    <p class="text-slate-500">Lengkapi data berikut dengan benar untuk mendaftar sebagai calon siswa baru.</p>
+  </div>
+
+  <form action="/ppdb/daftar" method="POST" enctype="multipart/form-data" class="bg-white dark:bg-slate-800 rounded-card shadow p-8 space-y-5">
+    <div class="grid md:grid-cols-2 gap-5">
+      <div>
+        <label class="block text-sm font-medium mb-1">Nama Lengkap</label>
+        <input required type="text" name="fullName" class="w-full border rounded-lg px-4 py-2.5 dark:bg-slate-900 dark:border-slate-700">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">NISN</label>
+        <input type="text" name="nisn" class="w-full border rounded-lg px-4 py-2.5 dark:bg-slate-900 dark:border-slate-700">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Tempat Lahir</label>
+        <input type="text" name="birthPlace" class="w-full border rounded-lg px-4 py-2.5 dark:bg-slate-900 dark:border-slate-700">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Tanggal Lahir</label>
+        <input type="date" name="birthDate" class="w-full border rounded-lg px-4 py-2.5 dark:bg-slate-900 dark:border-slate-700">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Jenis Kelamin</label>
+        <select name="gender" class="w-full border rounded-lg px-4 py-2.5 dark:bg-slate-900 dark:border-slate-700">
+          <option value="L">Laki-laki</option>
+          <option value="P">Perempuan</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Jurusan Pilihan</label>
+        <select required name="majorId" class="w-full border rounded-lg px-4 py-2.5 dark:bg-slate-900 dark:border-slate-700">
+          <% majors.forEach(m => { %><option value="<%= m.id %>"><%= m.name %></option><% }) %>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Alamat</label>
+      <textarea name="address" rows="2" class="w-full border rounded-lg px-4 py-2.5 dark:bg-slate-900 dark:border-slate-700"></textarea>
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      <div>
+        <label class="block text-sm font-medium mb-1">No. HP / WhatsApp</label>
+        <input type="text" name="phone" class="w-full border rounded-lg px-4 py-2.5 dark:bg-slate-900 dark:border-slate-700">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Nama Orang Tua / Wali</label>
+        <input type="text" name="parentName" class="w-full border rounded-lg px-4 py-2.5 dark:bg-slate-900 dark:border-slate-700">
+      </div>
+    </div>
+
+    <div>
+      <label class="block text-sm font-medium mb-1">Asal Sekolah</label>
+      <input type="text" name="previousSchool" class="w-full border rounded-lg px-4 py-2.5 dark:bg-slate-900 dark:border-slate-700">
+    </div>
+
+    <div class="grid md:grid-cols-2 gap-5">
+      <div>
+        <label class="block text-sm font-medium mb-1">Upload Dokumen (KK/Ijazah/Akta - PDF/JPG)</label>
+        <input type="file" name="documentFile" class="w-full border rounded-lg px-4 py-2.5 dark:bg-slate-900 dark:border-slate-700">
+      </div>
+      <div>
+        <label class="block text-sm font-medium mb-1">Upload Pas Foto</label>
+        <input type="file" name="photoFile" class="w-full border rounded-lg px-4 py-2.5 dark:bg-slate-900 dark:border-slate-700">
+      </div>
+    </div>
+
+    <button type="submit" class="w-full bg-primary hover:bg-blue-700 text-white font-semibold py-3 rounded-lg transition">Kirim Pendaftaran</button>
+  </form>
+</section>

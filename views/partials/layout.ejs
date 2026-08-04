@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="id" x-data="{ darkMode: false }" :class="{ 'dark': darkMode }">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= typeof title !== 'undefined' ? title + ' - ' + appName : appName %></title>
+  <meta name="description" content="Website resmi <%= appName %>">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: { primary: '#2563EB', accent: '#F59E0B', bglight: '#F8FAFC' },
+          fontFamily: { sans: ['Poppins', 'Inter', 'sans-serif'] },
+          borderRadius: { card: '16px' },
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js" defer></script>
+  <script src="//unpkg.com/alpinejs" defer></script>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="font-sans bg-bglight text-slate-800 dark:bg-slate-900 dark:text-slate-100 antialiased">
+
+  <% if (typeof currentUser === 'undefined' || !currentUser) { %>
+    <%- include('navbar') %>
+  <% } %>
+
+  <% if (success && success.length) { %>
+    <div class="fixed top-20 right-4 z-50 bg-emerald-500 text-white px-4 py-3 rounded-lg shadow-lg" x-data x-init="setTimeout(() => $el.remove(), 4000)"><%= success[0] %></div>
+  <% } %>
+  <% if (error && error.length) { %>
+    <div class="fixed top-20 right-4 z-50 bg-red-500 text-white px-4 py-3 rounded-lg shadow-lg" x-data x-init="setTimeout(() => $el.remove(), 4000)"><%= error[0] %></div>
+  <% } %>
+
+  <main>
+    <%- body %>
+  </main>
+
+  <% if (typeof currentUser === 'undefined' || !currentUser) { %>
+    <%- include('footer') %>
+  <% } %>
+
+  <script>document.addEventListener('DOMContentLoaded', () => lucide.createIcons());</script>
+  <script src="/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,35 @@
+<header x-data="{ open: false, scrolled: false }" @scroll.window="scrolled = window.scrollY > 20"
+  :class="scrolled ? 'bg-white/95 dark:bg-slate-900/95 shadow-md backdrop-blur' : 'bg-white/70 dark:bg-slate-900/70'"
+  class="fixed top-0 inset-x-0 z-40 transition-all duration-300">
+  <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between h-16">
+    <a href="/" class="flex items-center gap-2 font-bold text-lg text-primary">
+      <i data-lucide="graduation-cap" class="w-7 h-7"></i>
+      <%= appName %>
+    </a>
+
+    <div class="hidden lg:flex items-center gap-6 text-sm font-medium">
+      <a href="/" class="hover:text-primary transition">Home</a>
+      <a href="/tentang" class="hover:text-primary transition">Tentang</a>
+      <a href="/berita" class="hover:text-primary transition">Berita</a>
+      <a href="/ppdb/daftar" class="hover:text-primary transition">PPDB</a>
+      <a href="/ppdb/status" class="hover:text-primary transition">Status Pendaftaran</a>
+      <a href="/login" class="hover:text-primary transition">Login</a>
+      <a href="/ppdb/daftar" class="bg-accent hover:bg-amber-500 text-white px-5 py-2 rounded-full shadow transition">Daftar PPDB</a>
+    </div>
+
+    <button @click="open = !open" class="lg:hidden">
+      <i data-lucide="menu" class="w-7 h-7"></i>
+    </button>
+  </nav>
+
+  <div x-show="open" x-transition @click.outside="open = false" class="lg:hidden bg-white dark:bg-slate-900 shadow-md px-4 py-4 flex flex-col gap-3 text-sm font-medium">
+    <a href="/">Home</a>
+    <a href="/tentang">Tentang</a>
+    <a href="/berita">Berita</a>
+    <a href="/ppdb/daftar">PPDB</a>
+    <a href="/ppdb/status">Status Pendaftaran</a>
+    <a href="/login">Login</a>
+    <a href="/ppdb/daftar" class="bg-accent text-white text-center px-5 py-2 rounded-full">Daftar PPDB</a>
+  </div>
+</header>
+<div class="h-16"></div>

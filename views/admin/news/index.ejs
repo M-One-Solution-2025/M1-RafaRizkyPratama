@@ -1,0 +1,26 @@
+<div class="flex justify-end mb-4">
+  <a href="/admin/news/create" class="bg-primary text-white px-5 py-2.5 rounded-lg font-semibold flex items-center gap-2 w-fit"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Berita</a>
+</div>
+<div class="bg-white rounded-card shadow-sm overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-left">
+      <tr><th class="p-4">Judul</th><th class="p-4">Kategori</th><th class="p-4">Status</th><th class="p-4">Views</th><th class="p-4">Aksi</th></tr>
+    </thead>
+    <tbody>
+      <% news.forEach(n => { %>
+        <tr class="border-t">
+          <td class="p-4 font-medium"><%= n.title %></td>
+          <td class="p-4"><%= n.Category ? n.Category.name : '-' %></td>
+          <td class="p-4"><span class="px-2 py-1 rounded-full text-xs <%= n.status === 'published' ? 'bg-emerald-100 text-emerald-700' : 'bg-slate-100 text-slate-500' %>"><%= n.status %></span></td>
+          <td class="p-4"><%= n.views %></td>
+          <td class="p-4 flex gap-3">
+            <a href="/admin/news/<%= n.id %>/edit" class="text-blue-600"><i data-lucide="pencil" class="w-4 h-4"></i></a>
+            <form action="/admin/news/<%= n.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Hapus berita ini?')">
+              <button class="text-red-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

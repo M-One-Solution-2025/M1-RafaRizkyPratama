@@ -1,0 +1,34 @@
+<div class="bg-white rounded-card shadow-sm overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-left">
+      <tr><th class="p-4">No. Pendaftaran</th><th class="p-4">Nama</th><th class="p-4">Jurusan</th><th class="p-4">Status</th><th class="p-4">Aksi</th></tr>
+    </thead>
+    <tbody>
+      <% registrations.forEach(r => { %>
+        <tr class="border-t">
+          <td class="p-4 font-mono text-xs"><%= r.registrationNumber %></td>
+          <td class="p-4 font-medium"><%= r.fullName %></td>
+          <td class="p-4"><%= r.Major ? r.Major.name : '-' %></td>
+          <td class="p-4">
+            <span class="px-2 py-1 rounded-full text-xs
+              <%= r.status === 'diterima' ? 'bg-emerald-100 text-emerald-700' :
+                  r.status === 'ditolak' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700' %>">
+              <%= r.status %>
+            </span>
+          </td>
+          <td class="p-4">
+            <form action="/admin/ppdb/<%= r.id %>/status?_method=PUT" method="POST" class="flex gap-2">
+              <select name="status" class="border rounded-lg px-2 py-1 text-xs">
+                <option value="pending" <%= r.status==='pending'?'selected':'' %>>Pending</option>
+                <option value="verifikasi" <%= r.status==='verifikasi'?'selected':'' %>>Verifikasi</option>
+                <option value="diterima" <%= r.status==='diterima'?'selected':'' %>>Diterima</option>
+                <option value="ditolak" <%= r.status==='ditolak'?'selected':'' %>>Ditolak</option>
+              </select>
+              <button class="text-blue-600 text-xs font-semibold">Update</button>
+            </form>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

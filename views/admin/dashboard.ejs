@@ -1,0 +1,25 @@
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5 mb-8">
+  <% const cards = [
+    ['newspaper','Berita', stats.newsCount, 'bg-blue-500'],
+    ['megaphone','Pengumuman', stats.announcementCount, 'bg-amber-500'],
+    ['users','Guru', stats.teacherCount, 'bg-emerald-500'],
+    ['image','Galeri', stats.galleryCount, 'bg-purple-500'],
+    ['user-cog','Pengguna', stats.userCount, 'bg-slate-700'],
+    ['user-plus','Pendaftar PPDB', stats.ppdbCount, 'bg-rose-500'],
+    ['clock','PPDB Menunggu', stats.ppdbPending, 'bg-orange-500'],
+  ]; %>
+  <% cards.forEach(([icon, label, value, color]) => { %>
+    <div class="bg-white rounded-card shadow-sm p-5 flex items-center gap-4">
+      <div class="<%= color %> text-white w-12 h-12 rounded-xl flex items-center justify-center"><i data-lucide="<%= icon %>"></i></div>
+      <div>
+        <p class="text-2xl font-bold"><%= value %></p>
+        <p class="text-sm text-slate-500"><%= label %></p>
+      </div>
+    </div>
+  <% }) %>
+</div>
+
+<div class="bg-white rounded-card shadow-sm p-6">
+  <h2 class="font-semibold mb-4">Ringkasan</h2>
+  <p class="text-sm text-slate-500">Gunakan menu di sidebar untuk mengelola berita, pengumuman, dan pendaftaran PPDB. Modul tambahan (galeri, guru, siswa, prestasi, agenda, download, pengaturan, users & roles) dapat dikembangkan mengikuti pola CRUD yang sama seperti modul Berita.</p>
+</div>

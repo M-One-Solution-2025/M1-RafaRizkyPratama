@@ -1,0 +1,34 @@
+<form action="<%= item ? `/admin/news/${item.id}?_method=PUT` : '/admin/news' %>" method="POST" enctype="multipart/form-data" class="bg-white rounded-card shadow-sm p-6 space-y-5 max-w-2xl">
+  <div>
+    <label class="block text-sm font-medium mb-1">Judul</label>
+    <input required type="text" name="title" value="<%= item ? item.title : '' %>" class="w-full border rounded-lg px-4 py-2.5">
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">Kategori</label>
+    <select name="categoryId" class="w-full border rounded-lg px-4 py-2.5">
+      <% categories.forEach(c => { %>
+        <option value="<%= c.id %>" <%= item && item.categoryId === c.id ? 'selected' : '' %>><%= c.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">Ringkasan</label>
+    <textarea name="excerpt" rows="2" class="w-full border rounded-lg px-4 py-2.5"><%= item ? item.excerpt : '' %></textarea>
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">Konten</label>
+    <textarea required name="content" rows="8" class="w-full border rounded-lg px-4 py-2.5"><%= item ? item.content : '' %></textarea>
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">Thumbnail</label>
+    <input type="file" name="thumbnail" class="w-full border rounded-lg px-4 py-2.5">
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">Status</label>
+    <select name="status" class="w-full border rounded-lg px-4 py-2.5">
+      <option value="draft" <%= item && item.status === 'draft' ? 'selected' : '' %>>Draft</option>
+      <option value="published" <%= item && item.status === 'published' ? 'selected' : '' %>>Published</option>
+    </select>
+  </div>
+  <button class="bg-primary text-white px-6 py-2.5 rounded-lg font-semibold">Simpan</button>
+</form>
