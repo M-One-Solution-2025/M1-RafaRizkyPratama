@@ -1,0 +1,37 @@
+<form action="<%= item ? `/admin/testimonials/${item.id}?_method=PUT` : '/admin/testimonials' %>" method="POST" enctype="multipart/form-data" class="bg-white rounded-card shadow-sm p-6 space-y-5 max-w-2xl">
+  <div class="grid md:grid-cols-2 gap-5">
+    <div>
+      <label class="block text-sm font-medium mb-1">Nama Lengkap</label>
+      <input required type="text" name="name" value="<%= item ? item.name : '' %>" class="w-full border rounded-lg px-4 py-2.5">
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Tahun Kelulusan (Alumni)</label>
+      <input type="number" name="graduationYear" value="<%= item ? item.graduationYear : 2020 %>" class="w-full border rounded-lg px-4 py-2.5">
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Pekerjaan</label>
+      <input type="text" name="job" value="<%= item ? item.job : '' %>" placeholder="Contoh: Software Engineer" class="w-full border rounded-lg px-4 py-2.5">
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Nama Instansi / Perusahaan</label>
+      <input type="text" name="company" value="<%= item ? item.company : '' %>" placeholder="Contoh: GoTo / UGM" class="w-full border rounded-lg px-4 py-2.5">
+    </div>
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">Pesan Testimoni</label>
+    <textarea required name="message" rows="4" class="w-full border rounded-lg px-4 py-2.5"><%= item ? item.message : '' %></textarea>
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">Foto Profil</label>
+    <% if (item && item.photo) { %>
+      <div class="mb-2">
+        <img src="<%= item.photo.startsWith('http') ? item.photo : '/uploads/' + item.photo %>" class="w-24 h-24 object-cover rounded-full border">
+      </div>
+    <% } %>
+    <input type="file" name="photo" class="w-full border rounded-lg px-4 py-2.5">
+  </div>
+  <div class="flex gap-3 pt-2">
+    <button class="bg-primary text-white px-6 py-2.5 rounded-lg font-semibold">Simpan</button>
+    <a href="/admin/testimonials" class="border px-6 py-2.5 rounded-lg font-semibold text-slate-600 hover:bg-slate-50 transition">Batal</a>
+  </div>
+</form>

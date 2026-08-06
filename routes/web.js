@@ -10,6 +10,7 @@ const authController = require('../controllers/authController');
 // Public
 router.get('/', homeController.index);
 router.get('/tentang', homeController.about);
+router.get('/keunggulan/:slug', homeController.showAdvantage);
 
 router.get('/berita', newsController.index);
 router.get('/berita/:slug', newsController.show);

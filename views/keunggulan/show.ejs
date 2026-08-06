@@ -1,0 +1,33 @@
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-24">
+  <div class="mb-6">
+    <a href="/" class="text-primary hover:underline font-semibold flex items-center gap-1"><i data-lucide="arrow-left" class="w-4 h-4"></i> Kembali ke Beranda</a>
+  </div>
+
+  <div class="bg-white dark:bg-slate-800 rounded-card overflow-hidden shadow-lg border border-slate-100 dark:border-slate-700">
+    <img src="<%= item.image %>" class="w-full h-80 object-cover" alt="<%= item.title %>">
+    <div class="p-8">
+      <div class="flex items-center gap-4 mb-4">
+        <div class="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+          <i data-lucide="<%= item.icon %>" class="text-primary w-6 h-6"></i>
+        </div>
+        <h1 class="text-3xl font-extrabold text-slate-800 dark:text-slate-100"><%= item.title %></h1>
+      </div>
+
+      <p class="text-slate-600 dark:text-slate-300 text-lg leading-relaxed mb-8"><%= item.description %></p>
+
+      <div class="border-t border-slate-100 dark:border-slate-700 pt-8">
+        <h2 class="text-xl font-bold mb-4 text-slate-800 dark:text-slate-100">Rincian Layanan & Keunggulan</h2>
+        <ul class="space-y-3">
+          <% item.details.forEach(detail => { %>
+            <li class="flex items-start gap-3">
+              <span class="w-6 h-6 rounded-full bg-emerald-100 dark:bg-emerald-950/30 flex items-center justify-center flex-shrink-0 mt-0.5">
+                <i data-lucide="check" class="text-emerald-600 dark:text-emerald-400 w-4 h-4"></i>
+              </span>
+              <span class="text-slate-600 dark:text-slate-300"><%= detail %></span>
+            </li>
+          <% }) %>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

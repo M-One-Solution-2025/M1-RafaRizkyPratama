@@ -8,27 +8,42 @@
     </a>
 
     <div class="hidden lg:flex items-center gap-6 text-sm font-medium">
-      <a href="/" class="hover:text-primary transition">Home</a>
-      <a href="/tentang" class="hover:text-primary transition">Tentang</a>
-      <a href="/berita" class="hover:text-primary transition">Berita</a>
-      <a href="/ppdb/daftar" class="hover:text-primary transition">PPDB</a>
-      <a href="/ppdb/status" class="hover:text-primary transition">Status Pendaftaran</a>
-      <a href="/login" class="hover:text-primary transition">Login</a>
+      <a href="/" class="<%= currentPath === '/' ? 'text-primary border-b-2 border-primary pb-1' : 'text-slate-600 dark:text-slate-300 hover:text-primary' %> transition">Home</a>
+      <a href="/tentang" class="<%= currentPath === '/tentang' ? 'text-primary border-b-2 border-primary pb-1' : 'text-slate-600 dark:text-slate-300 hover:text-primary' %> transition">Tentang</a>
+      <a href="/berita" class="<%= currentPath.startsWith('/berita') ? 'text-primary border-b-2 border-primary pb-1' : 'text-slate-600 dark:text-slate-300 hover:text-primary' %> transition">Berita</a>
+      <a href="/ppdb/daftar" class="<%= currentPath === '/ppdb/daftar' ? 'text-primary border-b-2 border-primary pb-1' : 'text-slate-600 dark:text-slate-300 hover:text-primary' %> transition">PPDB</a>
+      <a href="/ppdb/status" class="<%= currentPath === '/ppdb/status' ? 'text-primary border-b-2 border-primary pb-1' : 'text-slate-600 dark:text-slate-300 hover:text-primary' %> transition">Status Pendaftaran</a>
+      <a href="/login" class="<%= currentPath === '/login' ? 'text-primary border-b-2 border-primary pb-1' : 'text-slate-600 dark:text-slate-300 hover:text-primary' %> transition">Login</a>
+      
+      <!-- Theme Toggle -->
+      <button @click="darkMode = !darkMode" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" aria-label="Toggle theme">
+        <i data-lucide="moon" class="w-5 h-5" x-show="!darkMode"></i>
+        <i data-lucide="sun" class="w-5 h-5" x-show="darkMode" style="display: none;"></i>
+      </button>
+
       <a href="/ppdb/daftar" class="bg-accent hover:bg-amber-500 text-white px-5 py-2 rounded-full shadow transition">Daftar PPDB</a>
     </div>
 
-    <button @click="open = !open" class="lg:hidden">
-      <i data-lucide="menu" class="w-7 h-7"></i>
-    </button>
+    <div class="flex items-center gap-3 lg:hidden">
+      <!-- Mobile Theme Toggle -->
+      <button @click="darkMode = !darkMode" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" aria-label="Toggle theme">
+        <i data-lucide="moon" class="w-5 h-5" x-show="!darkMode"></i>
+        <i data-lucide="sun" class="w-5 h-5" x-show="darkMode" style="display: none;"></i>
+      </button>
+
+      <button @click="open = !open">
+        <i data-lucide="menu" class="w-7 h-7"></i>
+      </button>
+    </div>
   </nav>
 
   <div x-show="open" x-transition @click.outside="open = false" class="lg:hidden bg-white dark:bg-slate-900 shadow-md px-4 py-4 flex flex-col gap-3 text-sm font-medium">
-    <a href="/">Home</a>
-    <a href="/tentang">Tentang</a>
-    <a href="/berita">Berita</a>
-    <a href="/ppdb/daftar">PPDB</a>
-    <a href="/ppdb/status">Status Pendaftaran</a>
-    <a href="/login">Login</a>
+    <a href="/" class="<%= currentPath === '/' ? 'text-primary font-semibold' : 'text-slate-600 dark:text-slate-300' %>">Home</a>
+    <a href="/tentang" class="<%= currentPath === '/tentang' ? 'text-primary font-semibold' : 'text-slate-600 dark:text-slate-300' %>">Tentang</a>
+    <a href="/berita" class="<%= currentPath.startsWith('/berita') ? 'text-primary font-semibold' : 'text-slate-600 dark:text-slate-300' %>">Berita</a>
+    <a href="/ppdb/daftar" class="<%= currentPath === '/ppdb/daftar' ? 'text-primary font-semibold' : 'text-slate-600 dark:text-slate-300' %>">PPDB</a>
+    <a href="/ppdb/status" class="<%= currentPath === '/ppdb/status' ? 'text-primary font-semibold' : 'text-slate-600 dark:text-slate-300' %>">Status Pendaftaran</a>
+    <a href="/login" class="<%= currentPath === '/login' ? 'text-primary font-semibold' : 'text-slate-600 dark:text-slate-300' %>">Login</a>
     <a href="/ppdb/daftar" class="bg-accent text-white text-center px-5 py-2 rounded-full">Daftar PPDB</a>
   </div>
 </header>

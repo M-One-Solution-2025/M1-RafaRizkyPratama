@@ -2,7 +2,7 @@
   <p class="text-primary font-semibold text-sm uppercase mb-3"><%= item.Category ? item.Category.name : '' %></p>
   <h1 class="text-3xl md:text-4xl font-bold mb-4"><%= item.title %></h1>
   <p class="text-sm text-slate-500 mb-8">Oleh <%= item.author ? item.author.name : 'Admin' %> &middot; <%= item.publishedAt ? new Date(item.publishedAt).toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric'}) : '' %> &middot; <%= item.views %> views</p>
-  <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200" class="w-full h-80 object-cover rounded-card mb-8" loading="lazy">
+  <img src="<%= item.thumbnail ? (item.thumbnail.startsWith('http') ? item.thumbnail : '/uploads/' + item.thumbnail) : 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=1200' %>" class="w-full h-80 object-cover rounded-card mb-8" loading="lazy">
   <div class="prose dark:prose-invert max-w-none"><%- item.content %></div>
 
   <div class="flex gap-3 mt-10">

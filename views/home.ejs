@@ -1,6 +1,6 @@
 <!-- HERO -->
 <section class="relative min-h-[90vh] flex items-center justify-center text-white"
-  style="background-image:url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=1600'); background-size:cover; background-position:center;">
+  style="background-image:url('https://images.unsplash.com/photo-1541339907198-e08756dedf3f?q=80&w=1600'); background-size:cover; background-position:center;">
   <div class="absolute inset-0 bg-slate-900/70"></div>
   <div class="relative z-10 text-center max-w-3xl px-4" x-data x-intersect="$el.classList.add('opacity-100','translate-y-0')" class="opacity-0 translate-y-6 transition duration-700">
     <h1 class="text-4xl md:text-6xl font-extrabold leading-tight mb-4">Selamat Datang di Website Resmi <%= settings.school_name || appName %></h1>
@@ -33,7 +33,7 @@
 
 <!-- SAMBUTAN KEPALA SEKOLAH -->
 <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 grid md:grid-cols-2 gap-12 items-center">
-  <img src="https://images.unsplash.com/photo-1580894732444-8ecded7900cd?q=80&w=800" alt="Kepala Sekolah" class="rounded-card shadow-lg w-full h-96 object-cover">
+  <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?q=80&w=800" alt="Kepala Sekolah" class="rounded-card shadow-lg w-full h-96 object-cover">
   <div>
     <span class="text-accent font-semibold text-sm uppercase tracking-wide">Sambutan</span>
     <h2 class="text-3xl font-bold mt-2 mb-4">Kepala Sekolah</h2>
@@ -53,17 +53,25 @@
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
       <% const keunggulan = [
-        ['award','Akreditasi A'], ['users','Guru Profesional'], ['factory','Teaching Factory'],
-        ['flask-conical','Laboratorium Modern'], ['badge-check','Sertifikasi BNSP'],
-        ['handshake','Kerjasama Industri'], ['book-open','Perpustakaan Digital'], ['wifi','WiFi Area']
+        ['award','Akreditasi A', '/keunggulan/akreditasi-a', 'https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?q=80&w=300'], 
+        ['users','Guru Profesional', '/tentang#guru', 'https://images.unsplash.com/photo-1524178232363-1fb2b075b655?q=80&w=300'], 
+        ['factory','Teaching Factory', '/keunggulan/teaching-factory', 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?q=80&w=300'],
+        ['flask-conical','Laboratorium Modern', '/keunggulan/laboratorium-modern', 'https://images.unsplash.com/photo-1562774053-701939374585?q=80&w=300'], 
+        ['badge-check','Sertifikasi BNSP', '/keunggulan/sertifikasi-bnsp', 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=300'],
+        ['handshake','Kerjasama Industri', '/#mitra', 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?q=80&w=300'], 
+        ['book-open','Perpustakaan Digital', '/keunggulan/perpustakaan-digital', 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=300'], 
+        ['wifi','WiFi Area', '/keunggulan/wifi-area', 'https://images.unsplash.com/photo-1563986768609-322da13575f3?q=80&w=300']
       ]; %>
-      <% keunggulan.forEach(([icon, label]) => { %>
-        <div class="bg-bglight dark:bg-slate-900 rounded-card p-6 text-center shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-300">
-          <div class="w-14 h-14 mx-auto rounded-full bg-primary/10 flex items-center justify-center mb-4">
-            <i data-lucide="<%= icon %>" class="text-primary w-7 h-7"></i>
+      <% keunggulan.forEach(([icon, label, url, img]) => { %>
+        <a href="<%= url %>" class="block bg-bglight dark:bg-slate-900 rounded-card overflow-hidden shadow-sm hover:shadow-lg hover:-translate-y-1 transition duration-300">
+          <img src="<%= img %>" class="w-full h-32 object-cover" alt="<%= label %>">
+          <div class="p-5 text-center relative">
+            <div class="w-12 h-12 mx-auto rounded-full bg-white dark:bg-slate-800 flex items-center justify-center -mt-11 border-4 border-bglight dark:border-slate-900 shadow">
+              <i data-lucide="<%= icon %>" class="text-primary w-5 h-5"></i>
+            </div>
+            <p class="font-semibold mt-2 text-slate-800 dark:text-slate-200"><%= label %></p>
           </div>
-          <p class="font-semibold"><%= label %></p>
-        </div>
+        </a>
       <% }) %>
     </div>
   </div>
@@ -78,11 +86,11 @@
   <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
     <% majors.forEach(m => { %>
       <div class="rounded-card overflow-hidden shadow hover:shadow-xl transition duration-300 bg-white dark:bg-slate-800">
-        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=600" class="w-full h-40 object-cover" alt="<%= m.name %>" loading="lazy">
+        <img src="<%= m.image ? (m.image.startsWith('http') ? m.image : '/uploads/' + m.image) : 'https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=600' %>" class="w-full h-40 object-cover" alt="<%= m.name %>" loading="lazy">
         <div class="p-5">
           <h3 class="font-semibold text-lg mb-2"><%= m.name %></h3>
           <p class="text-sm text-slate-500 line-clamp-2 mb-4"><%= m.description %></p>
-          <a href="#" class="text-primary text-sm font-semibold hover:underline">Detail &rarr;</a>
+          <a href="/tentang" class="text-primary text-sm font-semibold hover:underline">Detail &rarr;</a>
         </div>
       </div>
     <% }) %>
@@ -99,7 +107,7 @@
     <div class="grid md:grid-cols-3 gap-8">
       <% news.forEach(n => { %>
         <a href="/berita/<%= n.slug %>" class="block rounded-card overflow-hidden shadow hover:shadow-xl transition duration-300 bg-bglight dark:bg-slate-900">
-          <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=600" class="w-full h-44 object-cover" loading="lazy">
+          <img src="<%= n.thumbnail ? (n.thumbnail.startsWith('http') ? n.thumbnail : '/uploads/' + n.thumbnail) : 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=600' %>" class="w-full h-44 object-cover" loading="lazy">
           <div class="p-5">
             <p class="text-xs text-primary font-semibold uppercase mb-2"><%= n.publishedAt ? new Date(n.publishedAt).toLocaleDateString('id-ID', {day:'numeric',month:'long',year:'numeric'}) : '' %></p>
             <h3 class="font-semibold mb-2 line-clamp-2"><%= n.title %></h3>
@@ -120,13 +128,25 @@
     <span class="text-accent font-semibold text-sm uppercase tracking-wide">Achievement</span>
     <h2 class="text-3xl font-bold mt-2">Prestasi Sekolah</h2>
   </div>
-  <div class="space-y-6 max-w-3xl mx-auto">
+  <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
     <% achievements.forEach(a => { %>
-      <div class="flex gap-4 items-start bg-white dark:bg-slate-800 rounded-card shadow-sm p-5">
-        <div class="bg-primary text-white font-bold rounded-lg px-3 py-2 text-sm"><%= a.year %></div>
-        <div>
-          <h3 class="font-semibold"><%= a.title %></h3>
-          <p class="text-sm text-slate-500">Tingkat <%= a.level %></p>
+      <div class="flex flex-col sm:flex-row bg-white dark:bg-slate-800 rounded-card overflow-hidden shadow hover:shadow-lg transition duration-300">
+        <div class="sm:w-1/3 flex-shrink-0 relative h-40 sm:h-full min-h-[160px]">
+          <img src="<%= a.image ? (a.image.startsWith('http') ? a.image : '/uploads/' + a.image) : 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?q=80&w=300' %>" 
+               class="absolute inset-0 w-full h-full object-cover" 
+               alt="<%= a.title %>">
+        </div>
+        <div class="p-6 flex-1 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-2">
+              <span class="bg-primary/10 text-primary text-xs font-bold px-2.5 py-1 rounded-full"><%= a.year %></span>
+              <span class="bg-accent/15 text-accent text-[11px] font-semibold px-2 py-0.5 rounded-full uppercase tracking-wider">Tingkat <%= a.level %></span>
+            </div>
+            <h3 class="font-bold text-slate-800 dark:text-slate-100 line-clamp-2"><%= a.title %></h3>
+          </div>
+          <% if (a.description) { %>
+            <p class="text-xs text-slate-500 mt-2 line-clamp-2"><%= a.description %></p>
+          <% } %>
         </div>
       </div>
     <% }) %>
@@ -142,10 +162,15 @@
     </div>
     <div class="grid md:grid-cols-2 gap-6">
       <% testimonials.forEach(t => { %>
-        <div class="bg-bglight dark:bg-slate-900 rounded-card p-6 shadow-sm">
-          <p class="text-slate-600 dark:text-slate-300 italic mb-4">"<%= t.message %>"</p>
-          <p class="font-semibold"><%= t.name %></p>
-          <p class="text-sm text-slate-500"><%= t.job %> &middot; <%= t.company %></p>
+        <div class="bg-bglight dark:bg-slate-900 rounded-card p-6 shadow-sm flex items-start gap-4 hover:shadow-md transition">
+          <% if (t.photo) { %>
+            <img src="<%= t.photo.startsWith('http') ? t.photo : '/uploads/' + t.photo %>" class="w-14 h-14 rounded-full object-cover border flex-shrink-0" alt="<%= t.name %>">
+          <% } %>
+          <div>
+            <p class="text-slate-600 dark:text-slate-300 italic mb-4">"<%= t.message %>"</p>
+            <p class="font-semibold"><%= t.name %></p>
+            <p class="text-sm text-slate-500"><%= t.job %> &middot; <%= t.company %> (Lulusan <%= t.graduationYear %>)</p>
+          </div>
         </div>
       <% }) %>
     </div>
@@ -157,9 +182,13 @@
   <div class="text-center mb-10">
     <h2 class="text-2xl font-bold">Mitra Industri</h2>
   </div>
-  <div class="flex flex-wrap justify-center gap-10 items-center opacity-70">
+  <div class="flex flex-wrap justify-center gap-12 items-center opacity-85">
     <% partners.forEach(p => { %>
-      <p class="font-semibold text-slate-400"><%= p.name %></p>
+      <% if (p.logo) { %>
+        <img src="<%= p.logo.startsWith('http') ? p.logo : '/uploads/' + p.logo %>" alt="<%= p.name %>" class="h-10 object-contain hover:scale-105 transition duration-300" title="<%= p.name %>">
+      <% } else { %>
+        <p class="font-semibold text-slate-400 hover:text-slate-600 transition"><%= p.name %></p>
+      <% } %>
     <% }) %>
   </div>
 </section>

@@ -1,0 +1,39 @@
+<div class="flex justify-end mb-4">
+  <a href="/admin/partners/create" class="bg-primary text-white px-5 py-2.5 rounded-lg font-semibold flex items-center gap-2 w-fit"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Mitra Industri</a>
+</div>
+<div class="bg-white rounded-card shadow-sm overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-left">
+      <tr><th class="p-4">Logo</th><th class="p-4">Nama Mitra</th><th class="p-4">Website</th><th class="p-4">Aksi</th></tr>
+    </thead>
+    <tbody>
+      <% items.forEach(item => { %>
+        <tr class="border-t">
+          <td class="p-4">
+            <% if (item.logo) { %>
+              <img src="<%= item.logo.startsWith('http') ? item.logo : '/uploads/' + item.logo %>" class="w-16 h-10 object-contain bg-slate-50 p-1 border rounded-lg">
+            <% } else { %>
+              <div class="w-16 h-10 bg-slate-100 flex items-center justify-center text-slate-400 text-xs rounded-lg">No Logo</div>
+            <% } %>
+          </td>
+          <td class="p-4 font-semibold text-slate-800"><%= item.name %></td>
+          <td class="p-4">
+            <% if (item.website) { %>
+              <a href="<%= item.website %>" target="_blank" class="text-blue-600 hover:underline flex items-center gap-1"><%= item.website %> <i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>
+            <% } else { %>
+              <span class="text-slate-400">-</span>
+            <% } %>
+          </td>
+          <td class="p-4">
+            <div class="flex gap-3">
+              <a href="/admin/partners/<%= item.id %>/edit" class="text-blue-600"><i data-lucide="pencil" class="w-4 h-4"></i></a>
+              <form action="/admin/partners/<%= item.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Hapus mitra industri ini?')">
+                <button class="text-red-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

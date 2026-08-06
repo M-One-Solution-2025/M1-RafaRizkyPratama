@@ -1,0 +1,35 @@
+<form action="<%= item ? `/admin/achievements/${item.id}?_method=PUT` : '/admin/achievements' %>" method="POST" enctype="multipart/form-data" class="bg-white rounded-card shadow-sm p-6 space-y-5 max-w-2xl">
+  <div>
+    <label class="block text-sm font-medium mb-1">Nama Prestasi</label>
+    <input required type="text" name="title" value="<%= item ? item.title : '' %>" class="w-full border rounded-lg px-4 py-2.5">
+  </div>
+  <div class="grid grid-cols-2 gap-4">
+    <div>
+      <label class="block text-sm font-medium mb-1">Tahun</label>
+      <input required type="number" name="year" value="<%= item ? item.year : new Date().getFullYear() %>" class="w-full border rounded-lg px-4 py-2.5">
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Tingkat</label>
+      <select name="level" class="w-full border rounded-lg px-4 py-2.5">
+        <option value="Kecamatan" <%= item && item.level === 'Kecamatan' ? 'selected' : '' %>>Kecamatan</option>
+        <option value="Kabupaten" <%= item && item.level === 'Kabupaten' ? 'selected' : '' %>>Kabupaten / Kota</option>
+        <option value="Provinsi" <%= item && item.level === 'Provinsi' ? 'selected' : '' %>>Provinsi</option>
+        <option value="Nasional" <%= item && item.level === 'Nasional' ? 'selected' : '' %>>Nasional</option>
+        <option value="Internasional" <%= item && item.level === 'Internasional' ? 'selected' : '' %>>Internasional</option>
+      </select>
+    </div>
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">Gambar / Dokumentasi Prestasi</label>
+    <% if (item && item.image) { %>
+      <div class="mb-2">
+        <img src="<%= item.image.startsWith('http') ? item.image : '/uploads/' + item.image %>" class="w-32 h-20 object-cover rounded-lg border">
+      </div>
+    <% } %>
+    <input type="file" name="image" class="w-full border rounded-lg px-4 py-2.5">
+  </div>
+  <div class="flex gap-3 pt-2">
+    <button class="bg-primary text-white px-6 py-2.5 rounded-lg font-semibold">Simpan</button>
+    <a href="/admin/achievements" class="border px-6 py-2.5 rounded-lg font-semibold text-slate-600 hover:bg-slate-50 transition">Batal</a>
+  </div>
+</form>

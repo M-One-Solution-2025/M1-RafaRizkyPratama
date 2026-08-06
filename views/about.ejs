@@ -19,4 +19,28 @@
     <h2 class="text-xl font-semibold mb-3">Sejarah Singkat</h2>
     <p class="text-slate-600 dark:text-slate-300">Sekolah kami berdiri dengan komitmen menghadirkan pendidikan berkualitas bagi generasi muda, terus berkembang dengan fasilitas modern dan kurikulum yang relevan dengan kebutuhan zaman.</p>
   </div>
+
+  <div class="mt-20">
+    <h2 class="text-2xl font-bold mb-8 text-center">Guru & Staff Pengajar</h2>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-8">
+      <% teachers.forEach(t => { %>
+        <div class="bg-white dark:bg-slate-800 rounded-card p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition duration-300 text-center flex flex-col items-center">
+          <img src="<%= t.photo ? (t.photo.startsWith('http') ? t.photo : '/uploads/' + t.photo) : 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?q=80&w=200' %>" 
+               alt="<%= t.name %>" 
+               class="w-24 h-24 rounded-full object-cover border-2 border-primary/20 mb-4 shadow">
+          <h3 class="font-bold text-slate-800 dark:text-slate-100 leading-tight"><%= t.name %></h3>
+          <p class="text-xs text-primary font-semibold uppercase mt-1"><%= t.position %></p>
+          <p class="text-[10px] text-slate-400 mt-0.5">NIP: <%= t.nip || '-' %></p>
+          <div class="border-t border-slate-100 dark:border-slate-700 w-full my-3"></div>
+          <p class="text-xs text-slate-600 dark:text-slate-300 font-medium">Mata Pelajaran: <span class="text-slate-800 dark:text-slate-200"><%= t.subject || '-' %></span></p>
+          <% if (t.Major) { %>
+            <p class="text-[11px] text-slate-500 mt-1">Jurusan: <%= t.Major.name %></p>
+          <% } %>
+          <% if (t.bio) { %>
+            <p class="text-xs text-slate-500 mt-3 italic line-clamp-2 px-2">"<%= t.bio %>"</p>
+          <% } %>
+        </div>
+      <% }) %>
+    </div>
+  </div>
 </section>

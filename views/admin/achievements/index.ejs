@@ -1,0 +1,34 @@
+<div class="flex justify-end mb-4">
+  <a href="/admin/achievements/create" class="bg-primary text-white px-5 py-2.5 rounded-lg font-semibold flex items-center gap-2 w-fit"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Prestasi</a>
+</div>
+<div class="bg-white rounded-card shadow-sm overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-left">
+      <tr><th class="p-4">Gambar</th><th class="p-4">Tahun</th><th class="p-4">Nama Prestasi</th><th class="p-4">Tingkat</th><th class="p-4">Aksi</th></tr>
+    </thead>
+    <tbody>
+      <% items.forEach(item => { %>
+        <tr class="border-t">
+          <td class="p-4">
+            <% if (item.image) { %>
+              <img src="<%= item.image.startsWith('http') ? item.image : '/uploads/' + item.image %>" class="w-16 h-10 object-cover rounded-lg border">
+            <% } else { %>
+              <div class="w-16 h-10 bg-slate-100 flex items-center justify-center text-slate-400 text-xs rounded-lg border">No Image</div>
+            <% } %>
+          </td>
+          <td class="p-4 font-semibold text-primary"><%= item.year %></td>
+          <td class="p-4 font-semibold text-slate-800"><%= item.title %></td>
+          <td class="p-4"><span class="px-3 py-1 rounded-full text-xs bg-blue-100 text-blue-700 font-semibold uppercase">Tingkat <%= item.level %></span></td>
+          <td class="p-4">
+            <div class="flex gap-3">
+              <a href="/admin/achievements/<%= item.id %>/edit" class="text-blue-600"><i data-lucide="pencil" class="w-4 h-4"></i></a>
+              <form action="/admin/achievements/<%= item.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Hapus prestasi ini?')">
+                <button class="text-red-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

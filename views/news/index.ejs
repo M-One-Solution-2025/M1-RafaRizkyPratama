@@ -13,7 +13,7 @@
   <div class="grid md:grid-cols-3 gap-8">
     <% news.forEach(n => { %>
       <a href="/berita/<%= n.slug %>" class="block rounded-card overflow-hidden shadow hover:shadow-xl transition duration-300 bg-white dark:bg-slate-800">
-        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=600" class="w-full h-44 object-cover" loading="lazy">
+        <img src="<%= n.thumbnail ? (n.thumbnail.startsWith('http') ? n.thumbnail : '/uploads/' + n.thumbnail) : 'https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=600' %>" class="w-full h-44 object-cover" loading="lazy">
         <div class="p-5">
           <p class="text-xs text-primary font-semibold uppercase mb-2"><%= n.Category ? n.Category.name : '' %> &middot; <%= n.publishedAt ? new Date(n.publishedAt).toLocaleDateString('id-ID') : '' %></p>
           <h3 class="font-semibold mb-2 line-clamp-2"><%= n.title %></h3>

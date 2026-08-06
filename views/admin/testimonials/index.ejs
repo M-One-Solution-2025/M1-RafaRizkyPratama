@@ -1,0 +1,36 @@
+<div class="flex justify-end mb-4">
+  <a href="/admin/testimonials/create" class="bg-primary text-white px-5 py-2.5 rounded-lg font-semibold flex items-center gap-2 w-fit"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Testimoni</a>
+</div>
+<div class="bg-white rounded-card shadow-sm overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-left">
+      <tr><th class="p-4">Foto</th><th class="p-4">Nama</th><th class="p-4">Pekerjaan</th><th class="p-4">Perusahaan</th><th class="p-4">Tahun Lulus</th><th class="p-4">Pesan</th><th class="p-4">Aksi</th></tr>
+    </thead>
+    <tbody>
+      <% items.forEach(item => { %>
+        <tr class="border-t">
+          <td class="p-4">
+            <% if (item.photo) { %>
+              <img src="<%= item.photo.startsWith('http') ? item.photo : '/uploads/' + item.photo %>" class="w-10 h-10 object-cover rounded-full border">
+            <% } else { %>
+              <div class="w-10 h-10 bg-slate-100 flex items-center justify-center text-slate-400 text-xs rounded-full border">No Photo</div>
+            <% } %>
+          </td>
+          <td class="p-4 font-semibold"><%= item.name %></td>
+          <td class="p-4"><%= item.job || '-' %></td>
+          <td class="p-4 font-medium"><%= item.company || '-' %></td>
+          <td class="p-4 text-slate-500"><%= item.graduationYear || '-' %></td>
+          <td class="p-4"><div class="line-clamp-2 max-w-xs text-slate-500"><%= item.message %></div></td>
+          <td class="p-4">
+            <div class="flex gap-3">
+              <a href="/admin/testimonials/<%= item.id %>/edit" class="text-blue-600"><i data-lucide="pencil" class="w-4 h-4"></i></a>
+              <form action="/admin/testimonials/<%= item.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Hapus testimoni ini?')">
+                <button class="text-red-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,46 @@
+<form action="<%= item ? `/admin/teachers/${item.id}?_method=PUT` : '/admin/teachers' %>" method="POST" enctype="multipart/form-data" class="bg-white rounded-card shadow-sm p-6 space-y-5 max-w-2xl">
+  <div class="grid md:grid-cols-2 gap-5">
+    <div>
+      <label class="block text-sm font-medium mb-1">Nama Lengkap</label>
+      <input required type="text" name="name" value="<%= item ? item.name : '' %>" class="w-full border rounded-lg px-4 py-2.5">
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">NIP</label>
+      <input type="text" name="nip" value="<%= item ? item.nip : '' %>" class="w-full border rounded-lg px-4 py-2.5">
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Jabatan / Posisi</label>
+      <input required type="text" name="position" value="<%= item ? item.position : '' %>" placeholder="Contoh: Guru Produktif / Kepala Sekolah" class="w-full border rounded-lg px-4 py-2.5">
+    </div>
+    <div>
+      <label class="block text-sm font-medium mb-1">Mata Pelajaran Utama</label>
+      <input type="text" name="subject" value="<%= item ? item.subject : '' %>" class="w-full border rounded-lg px-4 py-2.5">
+    </div>
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">Jurusan Asosiasi (Jika Ada)</label>
+    <select name="majorId" class="w-full border rounded-lg px-4 py-2.5">
+      <option value="">-- Pilih Jurusan --</option>
+      <% majors.forEach(m => { %>
+        <option value="<%= m.id %>" <%= item && item.majorId === m.id ? 'selected' : '' %>><%= m.name %></option>
+      <% }) %>
+    </select>
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">Bio Singkat</label>
+    <textarea name="bio" rows="3" class="w-full border rounded-lg px-4 py-2.5"><%= item ? item.bio : '' %></textarea>
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">Foto Profil</label>
+    <% if (item && item.photo) { %>
+      <div class="mb-2">
+        <img src="<%= item.photo.startsWith('http') ? item.photo : '/uploads/' + item.photo %>" class="w-24 h-24 object-cover rounded-full border">
+      </div>
+    <% } %>
+    <input type="file" name="photo" class="w-full border rounded-lg px-4 py-2.5">
+  </div>
+  <div class="flex gap-3 pt-2">
+    <button class="bg-primary text-white px-6 py-2.5 rounded-lg font-semibold">Simpan</button>
+    <a href="/admin/teachers" class="border px-6 py-2.5 rounded-lg font-semibold text-slate-600 hover:bg-slate-50 transition">Batal</a>
+  </div>
+</form>

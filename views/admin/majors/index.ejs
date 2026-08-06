@@ -1,0 +1,33 @@
+<div class="flex justify-end mb-4">
+  <a href="/admin/majors/create" class="bg-primary text-white px-5 py-2.5 rounded-lg font-semibold flex items-center gap-2 w-fit"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Jurusan</a>
+</div>
+<div class="bg-white rounded-card shadow-sm overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-left">
+      <tr><th class="p-4">Gambar</th><th class="p-4">Nama Jurusan</th><th class="p-4">Deskripsi</th><th class="p-4">Aksi</th></tr>
+    </thead>
+    <tbody>
+      <% items.forEach(item => { %>
+        <tr class="border-t">
+          <td class="p-4">
+            <% if (item.image) { %>
+              <img src="<%= item.image.startsWith('http') ? item.image : '/uploads/' + item.image %>" class="w-16 h-10 object-cover rounded-lg">
+            <% } else { %>
+              <div class="w-16 h-10 bg-slate-100 flex items-center justify-center text-slate-400 text-xs rounded-lg">No Image</div>
+            <% } %>
+          </td>
+          <td class="p-4 font-semibold"><%= item.name %></td>
+          <td class="p-4 text-slate-500"><div class="line-clamp-2 max-w-xs md:max-w-md"><%= item.description %></div></td>
+          <td class="p-4">
+            <div class="flex gap-3">
+              <a href="/admin/majors/<%= item.id %>/edit" class="text-blue-600"><i data-lucide="pencil" class="w-4 h-4"></i></a>
+              <form action="/admin/majors/<%= item.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Hapus jurusan ini?')">
+                <button class="text-red-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

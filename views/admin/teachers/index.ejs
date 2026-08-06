@@ -1,0 +1,36 @@
+<div class="flex justify-end mb-4">
+  <a href="/admin/teachers/create" class="bg-primary text-white px-5 py-2.5 rounded-lg font-semibold flex items-center gap-2 w-fit"><i data-lucide="plus" class="w-4 h-4"></i> Tambah Guru / Staff</a>
+</div>
+<div class="bg-white rounded-card shadow-sm overflow-x-auto">
+  <table class="w-full text-sm">
+    <thead class="bg-slate-50 text-left">
+      <tr><th class="p-4">Foto</th><th class="p-4">Nama</th><th class="p-4">NIP</th><th class="p-4">Jabatan</th><th class="p-4">Mata Pelajaran</th><th class="p-4">Jurusan</th><th class="p-4">Aksi</th></tr>
+    </thead>
+    <tbody>
+      <% items.forEach(item => { %>
+        <tr class="border-t">
+          <td class="p-4">
+            <% if (item.photo) { %>
+              <img src="<%= item.photo.startsWith('http') ? item.photo : '/uploads/' + item.photo %>" class="w-10 h-10 object-cover rounded-full border">
+            <% } else { %>
+              <div class="w-10 h-10 bg-slate-100 flex items-center justify-center text-slate-400 text-xs rounded-full border">No Photo</div>
+            <% } %>
+          </td>
+          <td class="p-4 font-semibold"><%= item.name %></td>
+          <td class="p-4"><%= item.nip || '-' %></td>
+          <td class="p-4 font-medium text-slate-700"><%= item.position || '-' %></td>
+          <td class="p-4"><%= item.subject || '-' %></td>
+          <td class="p-4 text-slate-500"><%= item.Major ? item.Major.name : '-' %></td>
+          <td class="p-4">
+            <div class="flex gap-3">
+              <a href="/admin/teachers/<%= item.id %>/edit" class="text-blue-600"><i data-lucide="pencil" class="w-4 h-4"></i></a>
+              <form action="/admin/teachers/<%= item.id %>?_method=DELETE" method="POST" onsubmit="return confirm('Hapus guru/staff ini?')">
+                <button class="text-red-500"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+              </form>
+            </div>
+          </td>
+        </tr>
+      <% }) %>
+    </tbody>
+  </table>
+</div>

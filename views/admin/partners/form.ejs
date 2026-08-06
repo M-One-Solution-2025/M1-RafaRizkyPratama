@@ -1,0 +1,23 @@
+<form action="<%= item ? `/admin/partners/${item.id}?_method=PUT` : '/admin/partners' %>" method="POST" enctype="multipart/form-data" class="bg-white rounded-card shadow-sm p-6 space-y-5 max-w-2xl">
+  <div>
+    <label class="block text-sm font-medium mb-1">Nama Mitra Industri</label>
+    <input required type="text" name="name" value="<%= item ? item.name : '' %>" placeholder="Contoh: PT Telekomunikasi Indonesia" class="w-full border rounded-lg px-4 py-2.5">
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">Website URL</label>
+    <input type="url" name="website" value="<%= item ? item.website : '' %>" placeholder="Contoh: https://telkom.co.id" class="w-full border rounded-lg px-4 py-2.5">
+  </div>
+  <div>
+    <label class="block text-sm font-medium mb-1">Logo Mitra</label>
+    <% if (item && item.logo) { %>
+      <div class="mb-2">
+        <img src="<%= item.logo.startsWith('http') ? item.logo : '/uploads/' + item.logo %>" class="w-32 h-16 object-contain bg-slate-50 p-2 border rounded-lg animate-fade-in">
+      </div>
+    <% } %>
+    <input type="file" name="logo" class="w-full border rounded-lg px-4 py-2.5">
+  </div>
+  <div class="flex gap-3 pt-2">
+    <button class="bg-primary text-white px-6 py-2.5 rounded-lg font-semibold">Simpan</button>
+    <a href="/admin/partners" class="border px-6 py-2.5 rounded-lg font-semibold text-slate-600 hover:bg-slate-50 transition">Batal</a>
+  </div>
+</form>
