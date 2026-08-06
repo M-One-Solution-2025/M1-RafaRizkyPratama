@@ -62,8 +62,15 @@ app.use((err, req, res, next) => {
   res.status(500).render('errors/500', { layout: false, message: err.message });
 });
 
-sequelize.sync().then(() => {
-  app.listen(PORT, () => {
-    console.log(`✓ Server berjalan di http://localhost:${PORT}`);
-  });
-}).catch(err => console.error('Gagal konek database:', err));
+// Jalankan server jika tidak dideploy di Vercel (serverless)
+if (!process.env.VERCEL) {
+  sequelize.sync().then(() => {
+    app.listen(PORT, () => {
+      console.log(`✓ Server berjalan di http://localhost:${PORT}`);
+    });
+  }).catch(err => console.error('Gagal konek database:', err));
+} else {
+  sequelize.sync().catch(err => console.error('Gagal konek database:', err));
+}
+
+module.exports = app;

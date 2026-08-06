@@ -1,13 +1,24 @@
-require('dotenv').config();
+const fs = require('fs');
+const path = require('path');
 const { Sequelize } = require('sequelize');
 
-// Database LOKAL menggunakan SQLite -> tersimpan sebagai file database.sqlite
-// Tidak perlu install MySQL/PostgreSQL server terpisah, cocok untuk development
-// maupun deployment skala kecil-menengah. Jika ingin pindah ke MySQL nanti,
-// cukup ganti dialect & credential di bawah ini (Sequelize mendukung keduanya).
+let storagePath = process.env.DB_STORAGE || './database.sqlite';
+
+if (process.env.VERCEL) {
+  storagePath = '/tmp/database.sqlite';
+  const sourcePath = path.resolve(__dirname, '../database.sqlite');
+  if (!fs.existsSync(storagePath) && fs.existsSync(sourcePath)) {
+    try {
+      fs.copyFileSync(sourcePath, storagePath);
+    } catch (err) {
+      console.error('Gagal menyalin database ke /tmp:', err);
+    }
+  }
+}
+
 const sequelize = new Sequelize({
   dialect: 'sqlite',
-  storage: process.env.DB_STORAGE || './database.sqlite',
+  storage: storagePath,
   logging: false,
 });
 
